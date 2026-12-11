@@ -13,7 +13,7 @@
   const PRICES = window.MC_PRICES || window.PRICES || {};
   const INVENTORY = window.MC_INVENTORY || window.INVENTORY || {};
 
-  const STATUS_LABELS = { stock: "En stock", arrivage: "Arrivage", precommande: "Pré-commande",
+  const STATUS_LABELS = { stock: "En stock", arrivage: "Arrivage", precommande: "Disponible - Tarif précommande",
                           commande: "Sur commande", reserve: "Réservé", rupture: "Rupture" };
   // Compatibilité avec les anciens codes de statut (v0.1).
   const STATUS_ALIASES = { arrival: "arrivage", reserved: "reserve", out: "rupture" };
@@ -160,9 +160,11 @@
       if (inventoryOf(id).status === "precommande") {
         const special = formatXPF(entry.precommande);
         const public_ = formatXPF(entry.public);
+        const note = entry.note ? `<div class="price-dual-note">${esc(entry.note)}</div>` : "";
         return `<div class="${cls} price-dual">
   <div class="price-dual-special">${esc(special)}<small>TTC pré-commande</small></div>
   <div class="price-dual-compare"><span class="price-dual-old">${esc(public_)}</span><span class="price-dual-badge">-${entry.discount}%</span></div>
+  ${note}
 </div>`;
       }
       const formatted = formatXPF(entry.public);
@@ -184,6 +186,11 @@
   //   modèle en précommande. Un seul coloris -> affiché tel quel. Deux
   //   coloris ou plus -> sélecteur cliquable (data-color-pick), pour que la
   //   personne qui consulte le catalogue choisisse lequel afficher.
+  function defaultColorIndex(colors) {
+    const i = colors.findIndex(c => c.available !== false);
+    return i === -1 ? 0 : i;
+  }
+
   function colorHTML(v, cls) {
     const inv = inventoryOf(v.id);
     if (inv.color) return `<div class="${cls}">Coloris : ${esc(inv.color)}</div>`;
@@ -192,10 +199,10 @@
     if (colors.length === 0) return "";
     if (colors.length === 1) return `<div class="${cls}">Coloris : ${esc(colors[0].name)}</div>`;
 
-    const idx = state.colorChoice[v.id] ?? 0;
+    const idx = state.colorChoice[v.id] ?? defaultColorIndex(colors);
     const options = colors.map((c, i) => `
-      <button type="button" class="color-swatch ${i === idx ? "is-active" : ""}"
-              data-color-pick="${esc(v.id)}:${i}" aria-pressed="${i === idx}">${esc(c.name)}</button>`
+      <button type="button" class="color-swatch ${i === idx ? "is-active" : ""} ${c.available === false ? "is-unavailable" : ""}"
+              data-color-pick="${esc(v.id)}:${i}" aria-pressed="${i === idx}">${esc(c.name)}${c.available === false ? ' <span class="color-swatch-tag">Rupture</span>' : ""}</button>`
     ).join("");
     return `<div class="${cls} has-color-picker">
       <span class="color-picker-label">Coloris :</span>
@@ -250,7 +257,7 @@
     if (!inv.color) {
       const colors = v.colors || [];
       if (colors.length > 1) {
-        const chosen = colors[state.colorChoice[v.id] ?? 0];
+        const chosen = colors[state.colorChoice[v.id] ?? defaultColorIndex(colors)];
         if (chosen && chosen.image) return chosen.image;
       }
     }

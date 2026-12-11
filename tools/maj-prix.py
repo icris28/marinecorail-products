@@ -15,7 +15,9 @@ varie selon la motorisation/les options ; stockée dans prices.js comme
 « À partir de X F CFP TTC » plutôt qu'un prix ferme.
 Quand la colonne M contient un montant ferme inférieur au prix public de la
 même ligne, les deux sont stockés ensemble dans prices.js comme
-{ "public": <montant>, "precommande": <montant>, "discount": <pourcentage> } ;
+{ "public": <montant>, "precommande": <montant>, "discount": <pourcentage>,
+  "note": <texte optionnel> } ; le "note" (colonne N, texte libre) est
+affiché sous le prix double (ex. "Valide jusqu'au ... - Arrivage prévu ...").
 le site n'affiche ce prix double que pour un modèle dont le statut
 (inventory.js) est « precommande » (cf. priceHTML() dans app.js), sinon le
 prix public normal est affiché. Une colonne M renseignée sans prix public
@@ -75,6 +77,7 @@ def main(xlsx):
     for n_ligne, ligne in enumerate(ws.iter_rows(min_row=5, values_only=True), start=5):
         ident, valeur = ligne[0], ligne[11]
         valeur_precommande = ligne[12] if len(ligne) > 12 else None
+        note_precommande = ligne[13].strip() if len(ligne) > 13 and isinstance(ligne[13], str) and ligne[13].strip() else None
         if not ident or not isinstance(ident, str):
             continue
         ident = ident.strip()
@@ -104,7 +107,10 @@ def main(xlsx):
                                              f"supérieur ou égal au prix public ({montant})"))
             else:
                 remise = round((montant - montant_precommande) / montant * 100)
-                prix[ident] = {"public": montant, "precommande": montant_precommande, "discount": remise}
+                entree = {"public": montant, "precommande": montant_precommande, "discount": remise}
+                if note_precommande:
+                    entree["note"] = note_precommande
+                prix[ident] = entree
                 doubles.append((ident, montant, montant_precommande, remise))
                 continue
 
@@ -126,10 +132,11 @@ def main(xlsx):
         "// - { \"from\": <nombre> } : prix indicatif (affiche « À partir de X F CFP TTC »),\n"
         "//   pour les modèles fabriqués/livrés à la commande dont le tarif dépend de la\n"
         "//   motorisation/des options.\n"
-        "// - { \"public\": <nombre>, \"precommande\": <nombre>, \"discount\": <pourcentage> } :\n"
-        "//   prix public + prix spécial pré-commande (colonne M du tableur). N'est affiché\n"
-        "//   en double sur le site que si le statut (inventory.js) du modèle est\n"
-        "//   \"precommande\" ; sinon le prix public seul est utilisé (cf. priceHTML() dans app.js).\n"
+        "// - { \"public\": <nombre>, \"precommande\": <nombre>, \"discount\": <pourcentage>,\n"
+        "//     \"note\": <texte optionnel> } :\n"
+        "//   prix public + prix spécial pré-commande (colonne M du tableur) + note libre\n"
+        "//   (colonne N). N'est affiché en double sur le site que si le statut (inventory.js)\n"
+        "//   du modèle est \"precommande\" ; sinon le prix public seul est utilisé (cf. priceHTML() dans app.js).\n"
         "// Fichier généré par tools/maj-prix.py à partir de _sources/tarifs-marine-corail.xlsx.\n\n"
         "window.MC_PRICES = " + json.dumps(prix, ensure_ascii=False, indent=2) + ";\n",
         encoding="utf-8")
