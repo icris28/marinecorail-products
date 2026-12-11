@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marine Corail — Veille</title>
+<meta name="theme-color" content="#0b1f33">
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; background: #0b1f33;
+    overflow: hidden; -webkit-tap-highlight-color: transparent;
+  }
+  .veille { position: fixed; inset: 0; background: #0b1f33; cursor: pointer; }
+
+  video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; background: #0b1f33;
+  }
+
+  /* Visible tant que la vidéo définitive n'est pas en place (assets/video/veille.mp4
+     absent), ou si elle échoue à charger. Remplacée automatiquement dès que la
+     vidéo se charge (cf. script plus bas). */
+  .placeholder {
+    position: absolute; inset: 0; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 22px; text-align: center; padding: 10% 12%;
+    background: radial-gradient(circle at 50% 32%, #13395e 0%, #0b1f33 68%);
+    color: #fff;
+  }
+  .placeholder .eyebrow {
+    font: 800 13px/1 Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase;
+    color: #9fb4c9;
+  }
+  .placeholder h1 { font: 800 30px/1.3 Arial, sans-serif; max-width: 480px; }
+  .placeholder p { font: 500 16px/1.6 Arial, sans-serif; color: #9fb4c9; max-width: 440px; }
+  .placeholder code {
+    display: inline-block; margin-top: 6px; padding: 6px 10px; border-radius: 8px;
+    background: rgba(255,255,255,.08); color: #cfe0ef; font-size: 13px;
+  }
+
+  /* Logotype Marine Corail : n'existe qu'en version couleur sur fond clair,
+     même traitement que le reste du site sur un univers sombre (cf. .mc-logo
+     dans styles.css) — cartouche blanc derrière le logo. */
+  .logo-watermark {
+    position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%);
+    z-index: 2; background: #fff; padding: 8px 14px; border-radius: 12px;
+    display: flex; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.35);
+  }
+  .logo-watermark img { height: 34px; width: auto; display: block; }
+</style>
+</head>
+<body>
+<div class="veille" id="veille" role="button" aria-label="Revenir au catalogue" tabindex="0">
+
+  <div class="placeholder" id="placeholder">
+    <span class="eyebrow">Marine Corail</span>
+    <h1>Page de veille — vidéo à venir</h1>
+    <p>
+      Cette page s'affiche à la place du catalogue quand elle est ouverte sur
+      la borne. Déposez le fichier vidéo définitif ici :
+    </p>
+    <code>assets/video/veille.mp4</code>
+    <p>Il remplacera automatiquement cet écran.</p>
+  </div>
+
+  <video id="veilleVideo" autoplay muted loop playsinline preload="auto">
+    <source src="assets/video/veille.mp4" type="video/mp4">
+  </video>
+
+  <div class="logo-watermark">
+    <img src="assets/logos/marine-corail.webp" alt="Marine Corail" onerror="this.closest('.logo-watermark').remove()">
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var video = document.getElementById("veilleVideo");
+  var placeholder = document.getElementById("placeholder");
+
+  // Le placeholder reste affiché tant que la vidéo n'a pas réellement
+  // commencé à jouer (fichier absent -> événement "error", pas "loadeddata").
+  video.addEventListener("playing", function () { placeholder.style.display = "none"; });
+  video.addEventListener("error", function () { placeholder.style.display = "flex"; });
+
+  // Retour au catalogue (mode borne) : un tap/clic n'importe où sur l'écran.
+  // Pas de minuteur d'inactivité ici — page indépendante, affichée/retirée
+  // manuellement pour l'instant (cf. demande du 26/10/2026).
+  function retourCatalogue() { window.location.href = "index.html?kiosk=1"; }
+  document.addEventListener("click", retourCatalogue);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") retourCatalogue();
+  });
+})();
+</script>
+</body>
+</html>

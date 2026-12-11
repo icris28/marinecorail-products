@@ -238,7 +238,7 @@ window.MC_VEHICLES = [
     "image": "assets/images/seadoo-rxt-x-350-2027.webp",
     "colors": [
       { "name": "Orange solaire métallique haut de gamme", "image": "assets/images/seadoo-rxt-x-350-2027-c0.webp" },
-      { "name": "Bleu océan", "image": "assets/images/seadoo-rxt-x-350-2027-c1.webp" }
+      { "name": "Bleu océan", "image": "assets/images/seadoo-rxt-x-350-2027-c1.webp", "available": false }
     ],
     "highlights": [
       "350 ch",

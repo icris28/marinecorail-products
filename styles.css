@@ -288,6 +288,12 @@ body[data-tone="dark"] .mc-logo {
   color: var(--card-accent-ink, var(--accent-ink));
   border-color: var(--card-accent, var(--accent));
 }
+.color-swatch.is-unavailable { opacity: .6; text-decoration: line-through; }
+.color-swatch-tag {
+  display: inline-block; margin-left: 6px; padding: .15em .55em;
+  font-size: 10px; font-weight: 800; letter-spacing: .02em; text-decoration: none;
+  border-radius: 999px; background: var(--danger, #ff6b5b); color: #fff; vertical-align: middle;
+}
 .spec-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   background: var(--card-chip, var(--chip)); color: var(--card-chip-ink, var(--chip-ink));
@@ -330,6 +336,10 @@ body[data-tone="dark"] .mc-logo {
   font-size: .38em; font-weight: 800; letter-spacing: .02em;
   background: var(--precommande, #6b3fb5); color: #fff;
   border-radius: 999px; padding: .3em .65em; white-space: nowrap;
+}
+.price-dual-note {
+  font-size: .32em; font-weight: 600; line-height: 1.3;
+  color: var(--card-muted, var(--muted));
 }
 
 .status {
