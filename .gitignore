@@ -4,3 +4,7 @@ _sources/
 # Fichiers déposés par Claude dans le dossier connecté
 Claude outputs/
 _to_delete/
+
+# Cache Python (régénéré automatiquement)
+__pycache__/
+*.pyc

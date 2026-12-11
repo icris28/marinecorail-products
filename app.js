@@ -186,6 +186,10 @@
   //   modèle en précommande. Un seul coloris -> affiché tel quel. Deux
   //   coloris ou plus -> sélecteur cliquable (data-color-pick), pour que la
   //   personne qui consulte le catalogue choisisse lequel afficher.
+  // Coloris par défaut : le premier dont la disponibilité n'est pas
+  // explicitement coupée (c.available === false), pour ne jamais présenter
+  // par défaut un coloris en rupture quand un autre existe (cf. RXT-X 350,
+  // 08/12/2026 : coloris Bleu océan en rupture, Orange solaire disponible).
   function defaultColorIndex(colors) {
     const i = colors.findIndex(c => c.available !== false);
     return i === -1 ? 0 : i;
@@ -200,10 +204,13 @@
     if (colors.length === 1) return `<div class="${cls}">Coloris : ${esc(colors[0].name)}</div>`;
 
     const idx = state.colorChoice[v.id] ?? defaultColorIndex(colors);
-    const options = colors.map((c, i) => `
-      <button type="button" class="color-swatch ${i === idx ? "is-active" : ""} ${c.available === false ? "is-unavailable" : ""}"
-              data-color-pick="${esc(v.id)}:${i}" aria-pressed="${i === idx}">${esc(c.name)}${c.available === false ? ' <span class="color-swatch-tag">Rupture</span>' : ""}</button>`
-    ).join("");
+    const options = colors.map((c, i) => {
+      const indispo = c.available === false;
+      const tag = indispo ? `<span class="color-swatch-tag">Rupture</span>` : "";
+      return `
+      <button type="button" class="color-swatch ${i === idx ? "is-active" : ""} ${indispo ? "is-unavailable" : ""}"
+              data-color-pick="${esc(v.id)}:${i}" aria-pressed="${i === idx}">${esc(c.name)}${tag}</button>`;
+    }).join("");
     return `<div class="${cls} has-color-picker">
       <span class="color-picker-label">Coloris :</span>
       <div class="color-picker">${options}</div>

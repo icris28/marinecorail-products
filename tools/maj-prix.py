@@ -77,7 +77,11 @@ def main(xlsx):
     for n_ligne, ligne in enumerate(ws.iter_rows(min_row=5, values_only=True), start=5):
         ident, valeur = ligne[0], ligne[11]
         valeur_precommande = ligne[12] if len(ligne) > 12 else None
-        note_precommande = ligne[13].strip() if len(ligne) > 13 and isinstance(ligne[13], str) and ligne[13].strip() else None
+        note_precommande = ligne[13] if len(ligne) > 13 else None
+        if isinstance(note_precommande, str):
+            note_precommande = note_precommande.strip() or None
+        else:
+            note_precommande = None
         if not ident or not isinstance(ident, str):
             continue
         ident = ident.strip()
@@ -133,10 +137,11 @@ def main(xlsx):
         "//   pour les modèles fabriqués/livrés à la commande dont le tarif dépend de la\n"
         "//   motorisation/des options.\n"
         "// - { \"public\": <nombre>, \"precommande\": <nombre>, \"discount\": <pourcentage>,\n"
-        "//     \"note\": <texte optionnel> } :\n"
-        "//   prix public + prix spécial pré-commande (colonne M du tableur) + note libre\n"
-        "//   (colonne N). N'est affiché en double sur le site que si le statut (inventory.js)\n"
-        "//   du modèle est \"precommande\" ; sinon le prix public seul est utilisé (cf. priceHTML() dans app.js).\n"
+        "//     \"note\": <texte optionnel> } : prix public + prix spécial pré-commande (colonnes\n"
+        "//   M/N du tableur). N'est affiché en double sur le site que si le statut\n"
+        "//   (inventory.js) du modèle est \"precommande\" ; sinon le prix public seul est utilisé\n"
+        "//   (cf. priceHTML() dans app.js). \"note\" : texte libre (colonne N), affiché sous le\n"
+        "//   prix pré-commande (ex. validité de l'offre, arrivage prévu).\n"
         "// Fichier généré par tools/maj-prix.py à partir de _sources/tarifs-marine-corail.xlsx.\n\n"
         "window.MC_PRICES = " + json.dumps(prix, ensure_ascii=False, indent=2) + ";\n",
         encoding="utf-8")
