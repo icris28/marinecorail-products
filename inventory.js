@@ -9,7 +9,7 @@ window.MC_INVENTORY = {
     "status": "rupture"
   },
   "seadoo-rxp-x-350-2027": {
-    "status": "precommande"
+    "status": "rupture"
   },
   "seadoo-rxp-x-senna-350-2027": {
     "status": "precommande"
@@ -18,10 +18,10 @@ window.MC_INVENTORY = {
     "status": "precommande"
   },
   "seadoo-spark-x-trixx-1up-2027": {
-    "status": "precommande"
+    "status": "rupture"
   },
   "seadoo-spark-x-trixx-3up-2027": {
-    "status": "precommande"
+    "status": "rupture"
   },
   "seadoo-explorer-pro-170-2027": {
     "status": "precommande"
@@ -33,13 +33,13 @@ window.MC_INVENTORY = {
     "status": "precommande"
   },
   "seadoo-fishpro-trophy-170-2027": {
-    "status": "precommande"
+    "status": "rupture"
   },
   "seadoo-gtx-limited-350-2027": {
-    "status": "precommande"
+    "status": "rupture"
   },
   "seadoo-gtx-170-2027": {
-    "status": "precommande"
+    "status": "rupture"
   },
   "seadoo-gtx-230-2027": {
     "status": "precommande"
@@ -48,7 +48,7 @@ window.MC_INVENTORY = {
     "status": "rupture"
   },
   "seadoo-wake-pro-230-2027": {
-    "status": "precommande"
+    "status": "rupture"
   },
   "seadoo-fishpro-sport-170-2026": {
     "status": "precommande",

@@ -4,26 +4,53 @@
 // - { "from": <nombre> } : prix indicatif (affiche « À partir de X F CFP TTC »),
 //   pour les modèles fabriqués/livrés à la commande dont le tarif dépend de la
 //   motorisation/des options.
-// - { "public": <nombre>, "precommande": <nombre>, "discount": <pourcentage> } :
-//   prix public + prix spécial pré-commande (colonne M du tableur). N'est affiché
-//   en double sur le site que si le statut (inventory.js) du modèle est
-//   "precommande" ; sinon le prix public seul est utilisé (cf. priceHTML() dans app.js).
+// - { "public": <nombre>, "precommande": <nombre>, "discount": <pourcentage>,
+//     "note": <texte optionnel> } : prix public + prix spécial pré-commande (colonnes
+//   M/N du tableur). N'est affiché en double sur le site que si le statut
+//   (inventory.js) du modèle est "precommande" ; sinon le prix public seul est utilisé
+//   (cf. priceHTML() dans app.js). "note" : texte libre (colonne N), affiché sous le
+//   prix pré-commande (ex. validité de l'offre, arrivage prévu).
 // Fichier généré par tools/maj-prix.py à partir de _sources/tarifs-marine-corail.xlsx.
 
 window.MC_PRICES = {
   "seadoo-gtr-x-300-2027": null,
   "seadoo-rxp-x-350-2027": 3395000,
   "seadoo-rxp-x-senna-350-2027": 3795000,
-  "seadoo-rxt-x-350-2027": 3495000,
+  "seadoo-rxt-x-350-2027": {
+    "public": 3795000,
+    "precommande": 3495000,
+    "discount": 8,
+    "note": "Valide jusqu'au 1er Mars 2027 - Arrivage prévu Février 2027"
+  },
   "seadoo-spark-x-trixx-1up-2027": 1495000,
   "seadoo-spark-x-trixx-3up-2027": 1595000,
-  "seadoo-explorer-pro-170-2027": 2695000,
-  "seadoo-explorer-pro-230-2027": 2895000,
-  "seadoo-fishpro-sport-170-2027": 2750000,
+  "seadoo-explorer-pro-170-2027": {
+    "public": 2995000,
+    "precommande": 2695000,
+    "discount": 10,
+    "note": "Valide jusqu'au 1er Mars 2027 - Arrivage prévu Février 2027"
+  },
+  "seadoo-explorer-pro-230-2027": {
+    "public": 3195000,
+    "precommande": 2895000,
+    "discount": 9,
+    "note": "Valide jusqu'au 1er Mars 2027 - Arrivage prévu Février 2027"
+  },
+  "seadoo-fishpro-sport-170-2027": {
+    "public": 2995000,
+    "precommande": 2750000,
+    "discount": 8,
+    "note": "Valide jusqu'au 1er Mars 2027 - Arrivage prévu Février 2027"
+  },
   "seadoo-fishpro-trophy-170-2027": 3295000,
   "seadoo-gtx-limited-350-2027": 3595000,
   "seadoo-gtx-170-2027": 2495000,
-  "seadoo-gtx-230-2027": 2795000,
+  "seadoo-gtx-230-2027": {
+    "public": 2995000,
+    "precommande": 2795000,
+    "discount": 7,
+    "note": "Valide jusqu'au 1er Mars 2027 - Arrivage prévu Février 2027"
+  },
   "seadoo-gtx-300-2027": null,
   "seadoo-wake-pro-230-2027": 2750000,
   "seadoo-fishpro-sport-170-2026": 2750000,
